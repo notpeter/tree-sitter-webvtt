@@ -208,6 +208,11 @@
     }
   },
   {
+    "type": "end_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "header",
     "named": true,
     "fields": {},
@@ -326,6 +331,11 @@
     }
   },
   {
+    "type": "start_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "style",
     "named": true,
     "fields": {},
@@ -351,6 +361,11 @@
     "fields": {}
   },
   {
+    "type": "timestamp_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": ",",
     "named": false
   },
@@ -360,6 +375,14 @@
   },
   {
     "type": ":",
+    "named": false
+  },
+  {
+    "type": "<",
+    "named": false
+  },
+  {
+    "type": ">",
     "named": false
   },
   {
@@ -397,10 +420,6 @@
   {
     "type": "end",
     "named": false
-  },
-  {
-    "type": "end_tag",
-    "named": true
   },
   {
     "type": "entity",
@@ -479,15 +498,7 @@
     "named": false
   },
   {
-    "type": "start_tag",
-    "named": true
-  },
-  {
     "type": "timestamp",
-    "named": true
-  },
-  {
-    "type": "timestamp_tag",
     "named": true
   },
   {

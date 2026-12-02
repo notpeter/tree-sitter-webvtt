@@ -961,16 +961,79 @@
       ]
     },
     "start_tag": {
-      "type": "PATTERN",
-      "value": "<(?:c|b|i|u|ruby|rt|v|lang)(?:\\.[^\\t\\n\\f\\r .>]+)*(?:[ \\t]+[^\\r\\n>]*)?>"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_tag_start"
+          },
+          "named": false,
+          "value": "<"
+        },
+        {
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "(?:c|b|i|u|ruby|rt|v|lang)(?:\\.[^\\t\\n\\f\\r .>]+)*(?:[ \\t]+[^\\r\\n>]*)?"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ">"
+        }
+      ]
     },
     "end_tag": {
-      "type": "PATTERN",
-      "value": "<\\/(?:c|b|i|u|ruby|rt|v|lang)>"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_tag_start"
+          },
+          "named": false,
+          "value": "<"
+        },
+        {
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "\\/(?:c|b|i|u|ruby|rt|v|lang)"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ">"
+        }
+      ]
     },
     "timestamp_tag": {
-      "type": "PATTERN",
-      "value": "<(?:[0-9][0-9]+:)?[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}>"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_tag_start"
+          },
+          "named": false,
+          "value": "<"
+        },
+        {
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "(?:[0-9][0-9]+:)?[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ">"
+        }
+      ]
     },
     "entity": {
       "type": "PATTERN",
@@ -1004,6 +1067,10 @@
     {
       "type": "SYMBOL",
       "name": "cue_identifier"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_tag_start"
     }
   ],
   "inline": [],

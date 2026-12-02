@@ -1,3 +1,5 @@
+const tag = ($, body) => seq(alias($._tag_start, '<'), token.immediate(body), '>');
+
 const lineText = /(?:[^\r\n-]|-[^\r\n-]|--+[^>\r\n-])+-*|-+/;
 
 export default grammar({
@@ -5,7 +7,7 @@ export default grammar({
 
   extras: $ => [],
 
-  externals: $ => [$._newline, $._separator, $._text, $.cue_identifier],
+  externals: $ => [$._newline, $._separator, $._text, $.cue_identifier, $._tag_start],
 
   rules: {
     document: $ => seq(
@@ -93,9 +95,9 @@ export default grammar({
       $.text, $.start_tag, $.end_tag, $.timestamp_tag, $.entity,
     )),
     text: $ => choice($._text, token(prec(-1, choice('<', '&')))),
-    start_tag: $ => /<(?:c|b|i|u|ruby|rt|v|lang)(?:\.[^\t\n\f\r .>]+)*(?:[ \t]+[^\r\n>]*)?>/,
-    end_tag: $ => /<\/(?:c|b|i|u|ruby|rt|v|lang)>/,
-    timestamp_tag: $ => /<(?:[0-9][0-9]+:)?[0-5][0-9]:[0-5][0-9]\.[0-9]{3}>/,
+    start_tag: $ => tag($, /(?:c|b|i|u|ruby|rt|v|lang)(?:\.[^\t\n\f\r .>]+)*(?:[ \t]+[^\r\n>]*)?/),
+    end_tag: $ => tag($, /\/(?:c|b|i|u|ruby|rt|v|lang)/),
+    timestamp_tag: $ => tag($, /(?:[0-9][0-9]+:)?[0-5][0-9]:[0-5][0-9]\.[0-9]{3}/),
     entity: $ => /&(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#x[0-9A-Fa-f]+);/,
 
     _space: $ => /[ \t]+/,
