@@ -1,0 +1,9 @@
+/build/
+/target/
+*.so
+*.dylib
+*.dll
+*.wasm
+*.o
+*.a
+/tree-sitter-webvtt.pc

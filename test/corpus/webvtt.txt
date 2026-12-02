@@ -1,0 +1,423 @@
+================================================================================
+Header only
+================================================================================
+WEBVTT
+
+--------------------------------------------------------------------------------
+
+(document
+  (header))
+
+================================================================================
+Header text and metadata
+================================================================================
+WEBVTT Example
+X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:900000
+
+
+
+--------------------------------------------------------------------------------
+
+(document
+  (header
+    (header_text)
+    (header_metadata)))
+
+================================================================================
+Header trailing whitespace
+================================================================================
+WEBVTT 	
+
+
+
+--------------------------------------------------------------------------------
+
+(document
+  (header))
+
+================================================================================
+Short timestamps and multiline text
+================================================================================
+WEBVTT
+
+00:00.000 --> 00:03.500
+Hello.
+Second line.
+
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text)
+      (text))))
+
+================================================================================
+Identifiers and long hours
+================================================================================
+WEBVTT
+
+chapter -> one --
+123:45:56.789 --> 124:00:00.000
+Chapter one
+
+2
+124:00:00.000 --> 124:01:00.000
+Chapter two
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_identifier)
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text)))
+  (cue
+    (cue_identifier)
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text))))
+
+================================================================================
+Empty cue payloads
+================================================================================
+WEBVTT
+
+00:00.000 --> 00:01.000
+
+00:01.000 --> 00:02.000
+
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp)))
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))))
+
+================================================================================
+Comment blocks
+================================================================================
+WEBVTT
+
+NOTE same line
+More comment text.
+
+NOTE
+
+00:00.000 --> 00:01.000
+NOTE is cue text here.
+
+NOTE
+Last comment.
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (note
+    (comment)
+    (comment))
+  (note)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text)))
+  (note
+    (comment)))
+
+================================================================================
+CSS and empty styles
+================================================================================
+WEBVTT
+
+STYLE
+::cue {
+  color: red;
+}
+
+STYLE
+
+00:00.000 --> 00:01.000
+Styled
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (style
+    (style_text)
+    (style_text)
+    (style_text))
+  (style)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text))))
+
+================================================================================
+Region settings
+================================================================================
+WEBVTT
+
+REGION
+id:main:en width:80.5% lines:3
+ regionanchor:0%,100% viewportanchor:10%,90% scroll:up 
+
+00:00.000 --> 00:01.000 region:main:en
+In the region.
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (region
+    (region_settings
+      (region_setting
+        (setting_value))
+      (region_setting
+        (percentage))
+      (region_setting
+        (unsigned_integer)))
+    (region_settings
+      (region_setting
+        (percentage)
+        (percentage))
+      (region_setting
+        (percentage)
+        (percentage))
+      (region_setting)))
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp)
+      (cue_setting
+        (setting_value)))
+    (cue_text
+      (text))))
+
+================================================================================
+Cue settings
+================================================================================
+WEBVTT
+
+00:00.000 --> 00:01.000 vertical:rl line:-1,end position:20.5%,line-left size:80% align:start region:main 
+Hello
+
+00:01.000 --> 00:02.000 vertical:lr line:90%,center position:50%,line-right align:right
+World
+
+00:02.000 --> 00:03.000 line:auto position:50%,center align:left
+Again
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp)
+      (cue_setting)
+      (cue_setting
+        (integer))
+      (cue_setting
+        (percentage))
+      (cue_setting
+        (percentage))
+      (cue_setting)
+      (cue_setting
+        (setting_value)))
+    (cue_text
+      (text)))
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp)
+      (cue_setting)
+      (cue_setting
+        (percentage))
+      (cue_setting
+        (percentage))
+      (cue_setting))
+    (cue_text
+      (text)))
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp)
+      (cue_setting)
+      (cue_setting
+        (percentage))
+      (cue_setting))
+    (cue_text
+      (text))))
+
+================================================================================
+Inline tags and timestamps
+================================================================================
+WEBVTT
+
+00:00.000 --> 00:05.000
+<v.speaker Alice><c.red.bg_blue><b>Bold <i>italic <u>underline</u></i></b></c>
+<lang en><ruby>base<rt>reading</rt></ruby></lang>
+<00:01.000>one <00:00:02.000>two</v>
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (start_tag)
+      (start_tag)
+      (start_tag)
+      (text)
+      (start_tag)
+      (text)
+      (start_tag)
+      (text)
+      (end_tag)
+      (end_tag)
+      (end_tag)
+      (end_tag)
+      (start_tag)
+      (start_tag)
+      (text)
+      (start_tag)
+      (text)
+      (end_tag)
+      (end_tag)
+      (end_tag)
+      (timestamp_tag)
+      (text)
+      (timestamp_tag)
+      (text)
+      (end_tag))))
+
+================================================================================
+Character references and literal delimiters
+================================================================================
+WEBVTT
+
+00:00.000 --> 00:01.000
+&amp; &lt; &gt; &lrm; &rlm; &nbsp; &#65; &#x41; &copy;
+2 < 3 & 4 > 1 <unknown>metadata</unknown>
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (entity)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text))))
+
+================================================================================
+Spaces and keyword prefixes
+================================================================================
+WEBVTT
+
+NOTEBOOK
+00:00.000 --> 00:01.000
+   
+STYLE is text
+REGION is text
+  indented text  
+
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (cue
+    (cue_identifier)
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text)
+      (text)
+      (text)
+      (text))))
+
+================================================================================
+Extra blank lines
+================================================================================
+WEBVTT
+
+
+
+NOTE a note
+
+
+00:00.000 --> 00:01.000
+Hi
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+(document
+  (header)
+  (note
+    (comment))
+  (cue
+    (cue_timings
+      (timestamp)
+      (timestamp))
+    (cue_text
+      (text))))
